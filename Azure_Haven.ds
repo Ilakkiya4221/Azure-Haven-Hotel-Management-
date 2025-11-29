@@ -1,0 +1,3601 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst39
+ * Generated on : 29-Nov-2025 18:07:12
+ * Version      : 1.0
+ */
+ application "Azure Haven"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Copy_of_Room_Detials
+		{
+			displayname = "Copy of Room Detials"
+			store data in zc = false
+			success message = ""
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Room_Type_ID
+			(
+				type = picklist	
+				displayname = "Room Type ID"
+				values  = Room_Type_Detials.ID
+    			displayformat = [Room_Type_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+		}
+		form Customer_Details
+		{
+			displayname = "Customer Details"
+			success message = "Customer Detail Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Customer_Name
+			(
+    			type = text
+				displayname = "Customer Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer_ID
+			(
+    			type = text
+				displayname = "Customer ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number1
+			(
+    			type = phonenumber
+				displayname = "Phone Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Booking_Count
+			(
+				type = number
+				displayname = "Booking Count"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Existing_Form
+		{
+			displayname = "Existing Form"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Room_Type_ID
+			(
+				type = picklist	
+				displayname = "Room Type ID"
+				values  = Room_Type_Detials.ID
+    			bidirectional = Existing_Form_Discount
+    			displayformat = [Room_Type_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Current_date_Time
+			(
+    			type = datetime
+				displayname = "Current Date-Time"
+				initial value = "11-Sep-2025 11:16"
+				timedisplayoptions = "hh:mm"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Type
+			(
+    			type = text
+				displayname = "Room Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Amenities
+			(
+    			type = textarea
+				height = 50px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			CheckIN_Date
+			(
+    			type = datetime
+				displayname = "CheckIN Date"
+				timedisplayoptions = "hh:mm"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			No_of_Days
+			(
+				type = number
+				displayname = "No of Days"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			CheckOut_Date
+			(
+    			type = datetime
+				displayname = "CheckOut Date"
+				timedisplayoptions = "hh:mm"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Number1
+			(
+				type = picklist	
+				displayname = "Room Number"
+				values  = Room_Detials[ID == input.Room_Type_ID].ID
+    			displayformat = [Room_Number]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Price_Per_Day
+			(
+				displayname = "Price Per Day"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Amount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Discount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Advance
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Booking
+			(
+				type = picklist	
+				displayname = "Room Booking"
+				values  = Room_Booking.ID
+    			bidirectional = EX_Booking
+    			displayformat = [ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Status
+			(
+				type = picklist
+				displayname = "Room Status"
+				maxchar = 100
+				values = {"Confirmed","Checked IN","Checked OUT","Cancelled"}
+				initial value = "Confirmed"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Payment
+		{
+			success message = "Payment Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			BookingID
+			(
+				type = picklist	
+				values  = Room_Booking.ID
+    			displayformat = [Booking_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Date_Time
+			(
+    			type = datetime
+				displayname = "Date-Time"
+				initial value = "${zoho.currenttime}"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			CheckIn
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			CheckOut
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer_Name
+			(
+    			type = text
+				displayname = "Customer Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Payment_ID
+			(
+    			type = text
+				displayname = "Payment ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Payment_Method
+			(
+				type = radiobuttons
+				displayname = "Payment Method"
+				maxchar = 100
+				values = {"Cash","Online"}
+				layout = 3
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Payment_Status
+			(
+				type = radiobuttons
+				displayname = "Payment Status"
+				maxchar = 100
+				values = {"Paid","Pending"}
+				initial value = "Pending"
+				layout = 3
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Amount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Advance_Paid
+			(
+				displayname = "Advance Paid"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Discount_charge
+			(
+				displayname = "Discount charge"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Regular_Cuscharge
+			(
+				displayname = "Regular Cuscharge"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Amount_to_Pay
+			(
+				displayname = "Amount to Pay"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			TotalAmount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Room_Booking
+		{
+			displayname = "Room Booking"
+			success message = "Room Booking Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Booking_ID
+			(
+    			type = text
+				displayname = "Booking ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Customer_Details
+			(
+				type = picklist	
+				displayname = "Customer Details"
+				values  = Customer_Details.ID
+    			displayformat = [" " + Customer_ID + " - " + Customer_Name + " -" + Phone_Number1]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Customer_Name
+			(
+    			type = text
+				displayname = "Customer Name"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Number
+			(
+    			type = phonenumber
+	 			row = 1
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			must have Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			must have Booking_Count
+			(
+				type = number
+				displayname = "Booking Count"
+				initial value = 0
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			EX_Booking
+			(
+				type = grid
+				displayname = "EX-Booking"
+				values  = Existing_Form.ID
+    			bidirectional = Room_Booking
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			must have Total_Advance
+			(
+				displayname = "Total Advance "
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Discount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			must have Booking_Status
+			(
+				type = radiobuttons
+				displayname = "Booking Status"
+				maxchar = 100
+				values = {"Confirmed","Checked IN","Checked OUT","Cancelled","Closed"}
+				initial value = "Confirmed"
+				layout = 3
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			must have Amount_To_Settle
+			(
+				displayname = "Amount To Settle"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+			must have Grand_Total
+			(
+				displayname = "Grand Total"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Room_Change
+		{
+			displayname = "Room Change"
+			success message = "Room Change Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Booking_ID
+			(
+    			type = text
+				displayname = "Booking ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Type
+			(
+    			type = text
+				displayname = "Room Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Number
+			(
+				type = number
+				displayname = "Room Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Change_Type
+			(
+    			type = text
+				displayname = "Change Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Change_Room_Number
+			(
+				type = picklist	
+				displayname = "Change Room Number"
+				values  = Room_Detials[Room_Type == input.Room_Type && Room_Number != input.Room_Number].ID
+    			displayformat = [Room_Number]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Room_Detials
+		{
+			displayname = "Room Detials"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Room_Type_ID
+			(
+				type = picklist	
+				displayname = "Room Type ID"
+				values  = Room_Type_Detials.ID
+    			displayformat = [Room_Type_ID]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_TID
+			(
+    			type = text
+				displayname = "Room TID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Type
+			(
+    			type = text
+				displayname = "Room Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Description
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_ID
+			(
+    			type = text
+				displayname = "Room ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			unique Room_Number
+			(
+				type = number
+				displayname = "Room Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"Available","Maintenance","InService"}
+				initial value = "Available"
+				layout = 3
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Room_Type1
+		{
+			displayname = "Room Type"
+			success message = "Room Type Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Room_Type
+			(
+    			type = text
+				displayname = "Room Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			RoomTypeID
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Room_Type_Detials
+		{
+			title 
+    		{
+				displayname = "Room Type Detials"
+    			on add = "Room Type"
+   	 			on edit = "Room Type"
+			}
+			success message = "Room Type Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Room_Type
+			(
+				type = picklist	
+				displayname = "Room Type"
+				values  = Room_Type1.ID
+    			displayformat = [Room_Type]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Type_ID
+			(
+    			type = text
+				displayname = "Room Type ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 101
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Description
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Capacity
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Amenities
+			(
+				type = list	
+				values = {"WIFI","AC","NON AC","TV","PARKING","FOOD","PRIVATE BAR","SWIMMING POOL"}
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Existing_Form_Discount
+			(
+				type = picklist	
+				displayname = "Existing Form - Discount"
+				values  = Existing_Form.ID
+    			bidirectional = Room_Type_ID
+    			displayformat = [Discount]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Room_Types
+		{
+			displayName = "Room Types Report"
+			show all rows from Room_Type_Detials    
+			(
+				Room_Type_ID as "Room Type ID"
+				Auto_Number as "Auto Number"
+				Description
+				Capacity
+				Price
+				Amenities
+				Room_Type as "Room Type"
+			)
+		}
+		default list All_Room_Types1
+		{
+			displayName = "All Room Types"
+			show all rows from Room_Type1    
+			(
+				Room_Type as "Room Type"
+				RoomTypeID
+			)
+		}
+		default list Room_Detials_Report
+		{
+			displayName = "Room Detials Report"
+			show all rows from Room_Detials    
+			(
+				Room_Type_ID as "Room Type ID"
+				Room_Type as "Room Type"
+				Description
+				Room_ID as "Room ID"
+				Room_Number as "Room Number"
+				Price
+				Status
+				Room_TID as "Room TID"
+			)
+		}
+		default list All_Room_Bookings
+		{
+			displayName = "CheckIN&CheckOUT"
+			show all rows from Room_Booking    
+			(
+				Booking_ID as "Booking ID"
+				Customer_Name as "Customer Name"
+				Customer_Details as "Customer Details"
+				Total_Advance as "Total Advance "
+				Amount_To_Settle as "Amount To Settle"
+				Grand_Total as "Grand Total"
+				Booking_Count as "Booking Count"
+				Email
+				Booking_Status as "Booking Status"
+				Date_field as "Date"
+				Discount
+				Number
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				EX_Booking.Room_Type_ID as "EX-Booking"
+			)
+		}
+		default list All_Customer_Details
+		{
+			displayName = "All Customer Details"
+			show all rows from Customer_Details    
+			(
+				Customer_Name as "Customer Name"
+				Customer_ID as "Customer ID"
+				Phone_Number1 as "Phone Number"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+				Address 
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Booking_Count as "Booking Count"
+			)
+		}
+		default list All_Payments
+		{
+			displayName = "Payment Report"
+			show all rows from Payment    
+			(
+				Payment_ID as "Payment ID"
+				Amount
+				Payment_Method as "Payment Method"
+				Payment_Status as "Payment Status"
+				Customer_Name as "Customer Name"
+				Email
+				CheckIn
+				CheckOut
+				Date_Time as "Date-Time"
+				Advance_Paid as "Advance Paid"
+				Amount_to_Pay as "Amount to Pay"
+				Discount_charge as "Discount charge"
+				Regular_Cuscharge as "Regular Cuscharge"
+				TotalAmount
+				BookingID
+			)
+		}
+		list Available_Rooms_Reports
+		{
+			displayName = "Available Room Reports"
+			show all rows from Room_Detials  [Status == "Available"]  
+			(
+				Room_Type_ID as "Room Type ID"
+				Room_Type as "Room Type"
+				Description
+				Room_ID as "Room ID"
+				Room_Number as "Room Number"
+				Price
+				Status
+			)
+		}
+		default list AH_Report
+		{
+			displayName = "AH Report"
+			show all rows from Existing_Form    
+			(
+				Room_Type as "Room Type"
+				Amenities
+				CheckIN_Date as "CheckIN Date"
+				CheckOut_Date as "CheckOut Date"
+				Price_Per_Day as "Price Per Day"
+				No_of_Days as "No of Days"
+				Amount
+				Discount
+				Current_date_Time as "Current Date-Time"
+				Room_Type_ID as "Room Type ID"
+				Advance
+				Room_Booking as "Room Booking"
+				Room_Number1 as "Room Number"
+				custom action "Arrival"
+				(
+	  			workflow = ArrivalButton
+				show action in edit record menu = true
+				column header = "Arrival"
+				condition = (Room_Status == "Confirmed")
+				confirmation before execution
+				(
+					message for individual record = "Execute the Arrival action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+				custom action "Departure"
+				(
+	  			workflow = DepartureButton
+				show action in edit record menu = true
+				column header = "Departure"
+				condition = (Room_Status == "Checked IN")
+				confirmation before execution
+				(
+					message for individual record = "Execute the Departure action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+				Room_Status as "Room Status"
+				custom action "Change"
+				(
+	  			workflow = Changing_Room
+				show action in edit record menu = true
+				column header = "Change"
+				condition = (Room_Status == "Checked IN" || Room_Status == "Confirmed")
+				confirmation before execution
+				(
+					message for individual record = "Execute the Change action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+				custom action "Cancel"
+				(
+	  			workflow = Cancel
+				show action in edit record menu = true
+				column header = "Cancel"
+				condition = (Room_Status == "Confirmed")
+				confirmation before execution
+				(
+					message for individual record = "Execute the Cancel action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+			)
+			group by
+			(
+				Room_Booking ascending
+			)
+		}
+		default list All_Room_Changes
+		{
+			displayName = "All Room Changes"
+			show all rows from Room_Change    
+			(
+				Booking_ID as "Booking ID"
+				Room_Type as "Room Type"
+				Change_Room_Number as "Change Room Number"
+				Room_Number as "Room Number"
+				Change_Type as "Change Type"
+			)
+		}
+		calendar Daily_CheckIN_Report
+		{
+			displayName = "Daily CheckIN Report"
+			show all rows from Existing_Form    
+			(
+				Room_Type_ID as "Room Type ID"
+				Current_date_Time as "Current Date-Time"
+				Room_Type as "Room Type"
+				Amenities
+				CheckIN_Date as "CheckIN Date"
+				No_of_Days as "No of Days"
+				CheckOut_Date as "CheckOut Date"
+				Room_Number1 as "Room Number"
+				Price_Per_Day as "Price Per Day"
+				Amount
+				Discount
+				Advance
+				Room_Booking as "Room Booking"
+				Room_Status as "Room Status"
+			)
+			options
+			(
+				display type = month
+				week start day = sunday
+				display field = Room_Type
+				start date = Current_date_Time
+				end date = CheckIN_Date
+				default date 
+				(
+	    			day   = Today
+	    			month = Currentmonth
+	    			year  = Currentyear
+				)
+			)
+		}
+		calendar Daily_CheckOUT_Report
+		{
+			displayName = "Daily CheckOUT Report"
+			show all rows from Existing_Form    
+			(
+				Room_Type_ID as "Room Type ID"
+				Current_date_Time as "Current Date-Time"
+				Room_Type as "Room Type"
+				Amenities
+				CheckIN_Date as "CheckIN Date"
+				No_of_Days as "No of Days"
+				CheckOut_Date as "CheckOut Date"
+				Room_Number1 as "Room Number"
+				Price_Per_Day as "Price Per Day"
+				Amount
+				Discount
+				Advance
+				Room_Booking as "Room Booking"
+				Room_Status as "Room Status"
+			)
+			options
+			(
+				display type = month
+				week start day = sunday
+				display field = CheckOut_Date
+				start date = CheckOut_Date
+				end date = Current_date_Time
+				default date 
+				(
+	    			day   = Today
+	    			month = Currentmonth
+	    			year  = Currentyear
+				)
+			)
+		}
+		pivotchart Daily_Payments
+		{ 
+			displayname = "Daily Payments"
+						report properties
+			(
+				records displayed = all_records
+				allow export = false
+				allow drilldown and view underlying data = false
+		
+			)
+
+			based on Autoview_1757674356600_Payment
+				show all rows from Payment
+				(
+			BookingID 
+			Date_Time  as "Date-Time"
+			Customer_Name  as "Customer Name"
+			Email 
+			Payment_ID  as "Payment ID"
+			Payment_Method  as "Payment Method"
+			Payment_Status  as "Payment Status"
+			Amount 
+			Advance_Paid  as "Advance Paid"
+			Discount_charge  as "Discount charge"
+			Regular_Cuscharge  as "Regular Cuscharge"
+			Amount_to_Pay  as "Amount to Pay"
+			TotalAmount 
+				)
+		}
+		pivotchart Check_IN_Report
+		{ 
+			displayname = "Check IN Report"
+						report properties
+			(
+				records displayed = all_records
+				allow export = false
+				allow drilldown and view underlying data = false
+		
+			)
+
+			based on Autoview_1757676545064_Existing_Form
+				show all rows from Existing_Form
+				(
+			Room_Type_ID  as "Room Type ID"
+			Current_date_Time  as "Current Date-Time"
+			Room_Type  as "Room Type"
+			CheckIN_Date  as "CheckIN Date"
+			No_of_Days  as "No of Days"
+			CheckOut_Date  as "CheckOut Date"
+			Room_Number1  as "Room Number"
+			Price_Per_Day  as "Price Per Day"
+			Amount 
+			Discount 
+			Advance 
+			Room_Booking  as "Room Booking"
+			Room_Status  as "Room Status"
+				)
+		}
+	}
+	pages
+	{
+		page DashBoard
+		{
+			displayname = "DashBoard"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\twebDeviceConfig='{\"layout\":{\"displayType\":\"plain\",\"design\":\"fluid\",\"style\":\"padding-right:0px;padding-top:20px;padding-bottom:10px;padding-left:0px;\"}}'\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 7'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgtype = 'weburl'\n\tbgColor = '#272727'\n\tbgImageRepeat = 'no-repeat'\n\tbgImagePosition = 'fill'\n\tbgHorizontalAlign = 'center'\n\tbgVerticalAlign = 'center'\n\tbgImage = 'https:\/\/png.pngtree.com\/thumb_back\/fh260\/background\/20250205\/pngtree-soft-pastel-floral-design-light-blue-background-image_16896113.jpg'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '0px'\n\tmarginRight = '7px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\tcolor = '#FFFFFF'\n\tbgColor = '#047B33'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'travel-hotel'\n\tsize = '24px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n\/>\n<\/pc><pc \n\t\tpadding = '5px'\n\n\t\thAlign = 'left'\n>\n\t<pr \n\t>\n\t<pc \n\t\n\t\thAlign = 'left'\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '2px'\n\tpadding = '0px'\n\tcolor = '#09B24D'\n\tsize = '36px'\n\tbold = 'true' \n\tfontFamily = 'RobotoSlab, arimo, sans-serif' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#2A70E7'\n    borderWidth = '0px'\n\n\t  value = 'AZURE HAVEN'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#6C6C6C'\n\tsize = '16px'\n\titalic = 'true' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Where elegance meets unmatched comfort'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '50px'\n\tpaddingLeft = '30px'\n\tpaddingRight = '30px'\n\tpaddingBottom = '50px'\n\tbgtype = 'weburl'\n\tbgColor = '#BCBCBC'\n\tbgImageRepeat = 'no-repeat'\n\tbgImagePosition = 'fill'\n\tbgHorizontalAlign = 'left'\n\tbgVerticalAlign = 'center'\n\tbgImage = 'https:\/\/png.pngtree.com\/thumb_back\/fh260\/background\/20240216\/pngtree-empty-living-room-with-wooden-floor-and-plants-image_15626232.jpg'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'Room_Detials_Report'\n\t\ttarget = 'new-window'\n\t\thAlign = 'center'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#272727'\n\tsize = '36px'\n\tbold = 'true' \n\tfontFamily = 'heuristica, tinos, times, serif' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'COMMA_IND'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Room_Detials.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'Room_Detials_Report'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = 'theme:55'\n\tsize = '24px'\n\tbold = 'true' \n\tfontFamily = 'heuristica, tinos, times, serif' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = 'theme:55'\n    borderWidth = '0px'\n\n\t  value = 'Total Room'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '50px'\n\tpaddingLeft = '30px'\n\tpaddingRight = '30px'\n\tpaddingBottom = '50px'\n\tbgtype = 'weburl'\n\tbgColor = '#59DDBB'\n\tbgImageRepeat = 'no-repeat'\n\tbgImagePosition = 'fill'\n\tbgHorizontalAlign = 'center'\n\tbgVerticalAlign = 'center'\n\tbgImage = 'https:\/\/www.shutterstock.com\/image-illustration\/modern-interior-living-room-features-260nw-2515213679.jpg'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'Room_Detials_Report'\n\t\ttarget = 'new-window'\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'Room_Detials_Report'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#000000'\n\tsize = '36px'\n\tbold = 'true' \n\tfontFamily = 'heuristica, tinos, times, serif' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Status == &quot;Available&quot;'\n\t  value = 'thisapp.Room_Detials.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'Room_Detials_Report'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = 'theme:55'\n\tsize = '24px'\n\tbold = 'true' \n\tfontFamily = 'heuristica, tinos, times, serif' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Available Room'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='34%'\n   \t>\n\t<panel elementName='Panel 2'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '50px'\n\tpaddingLeft = '30px'\n\tpaddingRight = '30px'\n\tpaddingBottom = '50px'\n\tbgtype = 'weburl'\n\tbgColor = '#9B69FB'\n\tbgImageRepeat = 'no-repeat'\n\tbgImagePosition = 'fill'\n\tbgHorizontalAlign = 'right'\n\tbgVerticalAlign = 'center'\n\toverlayColor = 'rgba(255, 187, 161, 0)'\n\tbgImage = 'https:\/\/plus.unsplash.com\/premium_photo-1661778773089-8718bcedb39e?fm=jpg&amp;q=60&amp;w=3000&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHJvb20lMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'Room_Detials_Report'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpaddingTop = '5px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '0px'\n\tcolor = '#000000'\n\tsize = '36px'\n\tbold = 'true' \n\tfontFamily = 'heuristica, tinos, times, serif' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Status == &quot;InService&quot;'\n\t  value = 'thisapp.Room_Detials.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'Room_Detials_Report'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpaddingTop = '0px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '5px'\n\tcolor = 'theme:55'\n\tsize = '24px'\n\tbold = 'true' \n\tfontFamily = 'heuristica, tinos, times, serif' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Occupied Rooms'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<panel elementName='Panel 3'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '50px'\n\tpaddingLeft = '30px'\n\tpaddingRight = '30px'\n\tpaddingBottom = '50px'\n\tbgtype = 'weburl'\n\tbgColor = '#7CCB8D'\n\tbgImageRepeat = 'repeat'\n\tbgImagePosition = 'tile'\n\toverlayColor = 'rgba(124, 225, 196, 0.17)'\n\tbgImage = 'https:\/\/media.istockphoto.com\/id\/1008108158\/photo\/retro-wooden-cabinet-and-a-painting-in-an-empty-living-room-interior-with-white-walls-and.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=vDG7xSaX62DfJ6khAulcHb657M-pA-tlzQcxmm3lpK0='\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Room_Bookings'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#000000'\n\tsize = '36px'\n\tbold = 'true' \n\tfontFamily = 'heuristica, tinos, times, serif' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Room_Booking.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Room_Bookings'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = 'theme:55'\n\tsize = '24px'\n\tbold = 'true' \n\tfontFamily = 'heuristica, tinos, times, serif' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Bookings'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='50%'\n   \t>\n\t<panel elementName='Panel 4'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgtype = 'weburl'\n\tbgColor = '#FFC1BE'\n\tbgImageRepeat = 'repeat'\n\tbgImagePosition = 'tile'\n\tbgImage = 'https:\/\/thumbs.dreamstime.com\/b\/blurred-office-background-behind-wooden-table-top-empty-wooden-table-top-front-blurred-background-showcasing-stylish-322636699.jpg'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Payments'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#000000'\n\tsize = '36px'\n\tbold = 'true' \n\tfontFamily = 'heuristica, tinos, times, serif' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'COMMA'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Payment.TotalAmount.sum'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Payments'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = 'theme:55'\n\tsize = '24px'\n\tbold = 'true' \n\tfontFamily = 'heuristica, tinos, times, serif' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Revenue'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+		page Room_Filter
+		{
+			displayname = "Room Filter"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet()\ncontent\n&lt;%{\n\t%&gt;\n&lt;style&gt;\n\t.formContainer{\n\t\tmargin-left:500px;\n\t}\n\t.zc-label-text{\n\t\tfont-size:30px;\n\t}\n\t.label-left .formColumn .form-group .form-field\n\t{\n\t\tfont-size:35px;\n\t}\n\t&lt;\/style&gt;\n&lt;div elName=&apos;zc-component&apos; formLinkName=&apos;Copy_of_Room_Detials&apos; params=&apos;zc_Header=false&amp;zc_footer=false&amp;amp;zc_SuccMsg=Data Added Successfully!&amp;amp;zc_SubmitVal=Submit&amp;amp;zc_ResetVal=Reset&apos;&gt;Loading Form...&lt;\/div&gt;\n&lt;div elName=&apos;zc-component&apos; name=&apos;Available&apos; viewLinkName=&apos;Room_Detials_Report&apos; params=&apos;zc_Header=false&amp;zc_footer=false&apos;&gt;Loading View...&lt;\/div&gt;\n&lt;%\n\n}%&gt;]]>\n<\/dsp>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+		page HOME
+		{
+			displayname = "HOME"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\twebDeviceConfig='{\"layout\":{\"displayType\":\"plain\",\"design\":\"fluid\",\"style\":\"padding-right:0px;padding-top:0px;padding-bottom:0px;padding-left:0px;\"}}'\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet1' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet1()\ncontent\n&lt;%{\n\t%&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=&quot;UTF-8&quot; \/&gt;\n  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; \/&gt;\n  &lt;title&gt;Hotel Haven&lt;\/title&gt;\n  &lt;style&gt;\n    body{\n      margin:0;\n      font-family:Arial, sans-serif;\n      background:linear-gradient(135deg,#f7efe5,#e8d8c4,#f5e7cb);\n      color:#222;\n    }\n    header{\n      background:#2b2d42;\n      color:#fff;\n      padding:12px 40px;\n      text-align:center;\n      font-size:26px;\n      font-weight:700;\n      letter-spacing:1px;\n      height: 60px;\n      box-shadow:0 4px 10px rgba(0,0,0,0.3);\n    }\n    nav a{\n      color:white;\n      text-decoration:none;\n      transition:0.3s;\n      padding-bottom:4px;\n    }\n    nav a:hover{\n      color:#ffd700;\n      border-bottom:2px solid #ffd700;\n    }\n\n    .hero{\n      position:relative;\n      height:80vh;\n      overflow:hidden;\n      color:white;\n      text-align:center;\n      display:flex;\n      flex-direction:column;\n      justify-content:center;\n    }\n\n    .hero-static{\n      position:absolute;\n      top:0;\n      left:0;\n      width:100%;\n      height:100%;\n    }\n\n    .hero-static img{\n      width:100%;\n      height:100%;\n      object-fit:cover;\n    }\n\n    .hero-content{\n      position:absolute;\n      top:50%;\n      left:50%;\n      transform:translate(-50%,-50%);\n      text-align:center;\n      color:white;\n    }\n    .hero h1{\n      margin:0;\n      font-size:50px;\n      font-weight:800;\n    }\n    .hero p{\n      margin-top:10px;\n      font-size:20px;\n    }\n    .hero a{\n      margin-top:25px;\n      display:inline-block;\n      background:#ffd700;\n      color:#1d3557;\n      font-weight:700;\n      padding:14px 30px;\n      border-radius:10px;\n      font-size:20px;\n      text-decoration:none;\n      box-shadow:0 4px 14px rgba(255,215,0,0.4);\n      transition:0.3s;\n    }\n    .hero a:hover{\n      transform:scale(1.08);\n      box-shadow:0 8px 22px rgba(0,0,0,0.45);\n    }\n\n    .section{\n      padding:40px 20px;\n      max-width:900px;\n      margin:auto;\n    }\n    .card{\n      background:#ffffff;\n      padding:20px;\n      border-radius:14px;\n      box-shadow:0 4px 14px rgba(0,0,0,0.08);\n      border:1px solid #e5e5e5;\n      transition:0.3s;\n    }\n    .card:hover{\n      transform:translateY(-6px);\n      box-shadow:0 10px 28px rgba(0,0,0,0.18);\n      background:#fdf8e6;\n      border-color:#f7d774;\n    }\n\n    .card-grid{\n      display:grid;\n      grid-template-columns: repeat(4, 1fr);\n      gap:20px;\n      margin-top:25px;\n    }\n\n    .footer{\n      background:#1d3557;\n      color:white;\n      text-align:center;\n      padding:18px;\n      margin-top:40px;\n    }\n  &lt;\/style&gt;\n&lt;\/head&gt;\n&lt;body&gt;\n\n&lt;header style=&quot;background:#0d1b2a;padding:12px 40px;display:flex;justify-content:space-between;align-items:center;color:white;box-shadow:0 4px 10px rgba(0,0,0,0.3);&quot;&gt;\n  &lt;h1 style=&quot;font-size:34px;font-weight:900;letter-spacing:1px;&quot;&gt;AzureHaven&lt;\/h1&gt;\n  &lt;nav style=&quot;display:flex;gap:30px;font-size:18px;font-weight:600;&quot;&gt;\n    &lt;a href=&quot;#Room_Detials&quot; style=&quot;color:white;text-decoration:none;&quot;&gt;Rooms&lt;\/a&gt;\n    &lt;a href=&quot;#Room_Type_Detials&quot; style=&quot;color:white;text-decoration:none;&quot;&gt;Services&lt;\/a&gt;\n    &lt;a href=&quot;#Report:All_Payments&quot; style=&quot;color:white;text-decoration:none;&quot;&gt;Payments&lt;\/a&gt;\n  &lt;\/nav&gt;\n&lt;\/header&gt;\n\n&lt;section class=&quot;hero&quot;&gt;\n  &lt;div class=&quot;hero-static&quot;&gt;\n    &lt;img src=&quot;https:\/\/image2url.com\/images\/1764416978809-ed485f4e-9f7a-4e0f-8e52-7a309a4d92ac.jpeg&quot;&gt;\n  &lt;\/div&gt;\n  &lt;div class=&quot;hero-content&quot;&gt;\n    &lt;h1&gt;Luxury \u2022 Comfort \u2022 Elegance&lt;\/h1&gt;\n    &lt;p&gt;Welcome to a stay that feels like home.&lt;\/p&gt;\n    &lt;a href=&quot;#Form:Room_Booking&quot;&gt;Book Now&lt;\/a&gt;\n  &lt;\/div&gt;\n&lt;\/section&gt;\n\n&lt;section class=&quot;section&quot;&gt;\n  &lt;h2&gt;Rooms &amp; Services&lt;\/h2&gt;\n  &lt;div class=&quot;card-grid&quot;&gt;\n    &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Standard Room&lt;\/h3&gt;&lt;p&gt;Cozy and well-designed rooms for a pleasant stay.&lt;\/p&gt;&lt;\/div&gt;\n    &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Deluxe Room&lt;\/h3&gt;&lt;p&gt;Spacious rooms with a premium experience.&lt;\/p&gt;&lt;\/div&gt;\n    &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Suite&lt;\/h3&gt;&lt;p&gt;Luxury suite equipped with everything you desire.&lt;\/p&gt;&lt;\/div&gt;\n    &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Premium Suite&lt;\/h3&gt;&lt;p&gt;Top\u2011class luxury with exceptional amenities.&lt;\/p&gt;&lt;\/div&gt;\n\n    &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Room Service&lt;\/h3&gt;&lt;p&gt;24\/7 comfort delivered to your doorstep.&lt;\/p&gt;&lt;\/div&gt;\n    &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Complimentary Wi-Fi&lt;\/h3&gt;&lt;p&gt;High-speed internet for all your needs.&lt;\/p&gt;&lt;\/div&gt;\n    &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Fine Dining&lt;\/h3&gt;&lt;p&gt;Experience world\u2011class cuisines prepared by top chefs.&lt;\/p&gt;&lt;\/div&gt;\n    &lt;div class=&quot;card&quot;&gt;&lt;h3&gt;Spa &amp; Wellness&lt;\/h3&gt;&lt;p&gt;Relaxing spa treatments to soothe your senses.&lt;\/p&gt;&lt;\/div&gt;\n  &lt;\/div&gt;\n&lt;\/section&gt;\n\n&lt;footer class=&quot;footer&quot;&gt;\u00A9 2025 Azure Haven \u2022 All Rights Reserved&lt;\/footer&gt;\n\n&lt;\/body&gt;\n&lt;\/html&gt;\n&lt;%\n\n}%&gt;]]>\n<\/dsp>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			Negative_validation_on_ca as "Negative validation on capacity"
+			{
+				type =  form
+				form = Room_Type_Detials
+				record event = on add
+
+				on user input of Capacity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Capacity <= 0)
+										{
+											alert "Enter Valid number";
+											input.Capacity = null;
+										}
+						)
+					}
+				}
+
+			}
+			NegValiOnPrice as "NegValiOnPrice"
+			{
+				type =  form
+				form = Room_Type_Detials
+				record event = on add
+
+				on user input of Price
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Price <= 0)
+										{
+											alert "Enter valid Price";
+											input.Price = null;
+										}
+						)
+					}
+				}
+
+			}
+			FetchingRoomType as "FetchingRoomType"
+			{
+				type =  form
+				form = Room_Detials
+				record event = on add or edit
+
+				on user input of Room_Type_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Room_Type_ID != null)
+										{
+											fetching = Room_Type_Detials[Room_Type_ID == input.Room_Type_ID.Room_Type_ID];
+											input.Room_TID = fetching.Room_Type_ID;
+											input.Room_Type = fetching.Room_Type.Room_Type;
+											input.Description = fetching.Description;
+											input.Price = fetching.Price;
+											if(input.Room_Type.equalsIgnoreCase("Standard"))
+											{
+												get_count = Room_Detials[Room_Type.equalsIgnoreCase("Standard")].count() + 1;
+												input.Room_Number = "10" + get_count;
+												var = input.Room_Type;
+												get_SS = var.subString(0,2).upper();
+												input.Room_ID = get_SS + input.Room_Number;
+											}
+											else if(input.Room_Type.equalsIgnoreCase("Deluxe"))
+											{
+												get_count = Room_Detials[Room_Type.equalsIgnoreCase("deluxe")].count() + 1;
+												input.Room_Number = "20" + get_count;
+												var = input.Room_Type;
+												get_SS = var.subString(0,2).upper();
+												input.Room_ID = get_SS + input.Room_Number;
+											}
+											else if(input.Room_Type.equalsIgnoreCase("Suite"))
+											{
+												get_count = Room_Detials[Room_Type.equalsIgnoreCase("suite")].count() + 1;
+												input.Room_Number = "30" + get_count;
+												var = input.Room_Type;
+												get_SS = var.subString(0,2).upper();
+												input.Room_ID = get_SS + input.Room_Number;
+											}
+											else if(input.Room_Type.equalsIgnoreCase("Luxury"))
+											{
+												get_count = Room_Detials[Room_Type.equalsIgnoreCase("Luxury")].count() + 1;
+												input.Room_Number = "40" + get_count;
+												var = input.Room_Type;
+												get_SS = var.subString(0,2).upper();
+												input.Room_ID = get_SS + input.Room_Number;
+											}
+										}
+										else
+										{
+											input.Room_Number = null;
+											input.Room_Type = null;
+											input.Room_ID = null;
+											input.Price = null;
+											input.Description = null;
+										}
+						)
+					}
+				}
+
+			}
+			Hide_and_Disable as "Hide and Disable"
+			{
+				type =  form
+				form = Room_Detials
+				record event = on add
+
+				field rules
+				{
+					actions 
+					{
+						disable Description,Price,Room_ID,Room_Number,Room_Type;
+					}
+				}
+
+			}
+			BookingID as "BookingID"
+			{
+				type =  form
+				form = Room_Booking
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get_year = zoho.currentdate.getYear();
+										get_month = zoho.currentdate.getMonth();
+										input.Booking_ID = "HM_" + get_year + "_" + get_month + "_1" + Room_Booking.count();
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											disable EX_Booking.Amenities;
+										disable EX_Booking.Room_Type;
+										disable EX_Booking.CheckOut_Date;
+										disable EX_Booking.Price_Per_Day;
+										disable EX_Booking.Discount;
+										disable EX_Booking.Advance;
+										disable EX_Booking.Amount;
+										hide EX_Booking.Room_Status;
+						)
+					}
+				}
+
+			}
+			Hide_and_Disable1 as "Hide and Disable"
+			{
+				type =  form
+				form = Room_Booking
+				record event = on add
+
+				field rules
+				{
+					actions 
+					{
+						disable Amount_To_Settle,Booking_ID,Grand_Total,Total_Advance,Booking_Count,Customer_Name,Email,Discount,Number,Date_field;
+					}
+				}
+
+			}
+			Fetching_customer as "Fetching customer"
+			{
+				type =  form
+				form = Room_Booking
+				record event = on add or edit
+
+				on user input of Customer_Details
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Customer_Details != null)
+										{
+											fetching = Customer_Details[Customer_ID == input.Customer_Details.Customer_ID];
+											input.Customer_Name = fetching.Customer_Name;
+											input.Booking_Count = fetching.Booking_Count;
+											input.Email = fetching.Email;
+											input.Number = fetching.Phone_Number1;
+										}
+										else
+										{
+											input.Customer_Name = null;
+											input.Booking_Count = null;
+											input.Email = null;
+											input.Number = null;
+										}
+						)
+					}
+				}
+
+			}
+			customerID as "customerID"
+			{
+				type =  form
+				form = Customer_Details
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Customer_ID = "CusID-" + Customer_Details.count() + 1;
+						)
+					}
+				}
+
+			}
+			Hide_and_Disable2 as "Hide and Disable"
+			{
+				type =  form
+				form = Customer_Details
+				record event = on add
+
+				field rules
+				{
+					actions 
+					{
+						hide Customer_ID;
+					}
+					actions 
+					{
+						disable Booking_Count;
+					}
+				}
+
+			}
+			Count_workflow as "Count"
+			{
+				type =  form
+				form = Room_Booking
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetching = Customer_Details[Email == input.Email];
+										fetching.Booking_Count=fetching.Booking_Count + 1;
+										fet = Room_Detials[Room_Type_ID.Room_Type_ID == input.EX_Booking.Room_Type_ID.Room_Type_ID];
+										fet.Status="InService";
+						)
+					}
+					actions 
+					{
+						sendmail
+						(
+							from : "zoho.adminuserid"
+							to : Email
+							subject : "Room Booking Status"
+							message : "<div> Dear&nbsp;${Customer_Name},<br></div><div><br></div><div>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Your Room Booking at \"AZURE HAVEN\"&nbsp; has been Booked Successfully!!<br></div><div><br></div><div>Thank you for Choosing us!</div><div><br></div><div><br></div><div><br></div><div>Warm Regards.<br></div><div>Ilakkiya A</div>"
+						)
+					}
+				}
+
+			}
+			PaymentID as "PaymentID"
+			{
+				type =  form
+				form = Payment
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Payment_Method.equalsIgnoreCase("cash"))
+										{
+											get_year = zoho.currentdate.getYear();
+											get_month = zoho.currentdate.getMonth();
+											count = Payment[Payment_Method.equalsIgnoreCase("cash")].count();
+											input.Payment_ID = "Cash_" + get_year + "_" + get_month + "_" + count;
+										}
+										else if(input.Payment_Method.equalsIgnoreCase("Online"))
+										{
+											get_year = zoho.currentdate.getYear();
+											get_month = zoho.currentdate.getMonth();
+											count = Payment[Payment_Method.equalsIgnoreCase("Online")].count();
+											input.Payment_ID = "Online_" + get_year + "_" + get_month + "_" + count;
+										}
+										input.Payment_Status = "Paid";
+										// fetching = CheckIn[CheckIn_Id == input.CheckIn1.CheckIn_Id];
+										// fetching.Payment="Paid";
+						)
+					}
+					actions  (Payment_Method == "Cash")
+					{
+						sendmail
+						(
+							from : "zoho.adminuserid"
+							to : Email
+							subject : "Record Added"
+							message : "<div>Dear ${Customer_Name},<br></div><div>&nbsp;<br></div><div>&nbsp; &nbsp; &nbsp; ${Amount} has been recieved Successfully.<br></div>"
+						)
+					}
+				}
+
+			}
+			Hide_and_Disable3 as "Hide and Disable"
+			{
+				type =  form
+				form = Payment
+				record event = on add
+
+				field rules
+				{
+					actions 
+					{
+						disable Amount,Customer_Name,Email,Advance_Paid,Amount_to_Pay,CheckOut,Discount_charge,Regular_Cuscharge,BookingID,CheckIn,TotalAmount;
+					}
+					actions 
+					{
+						hide Payment_ID,CheckIn,CheckOut,TotalAmount;
+					}
+				}
+
+			}
+			GetFilter as "GetFilter"
+			{
+				type =  form
+				form = Copy_of_Room_Detials
+				record event = on add
+
+				on user input of Room_Type_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											openUrl("#Report:Room_Detials_Report?zc_LoadIn=embed-Available&Room_Type_ID=" + input.Room_Type_ID.Room_Type_ID,"same window");
+						)
+					}
+				}
+
+			}
+			TypeID as "TypeID"
+			{
+				type =  form
+				form = Room_Type1
+				record event = on add
+
+				on user input of Room_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = input.Room_Type;
+										info var;
+										get_subString = var.subString(0,2).toUpperCase();
+										get_count = Room_Type1.count();
+										info get_count;
+										info get_subString;
+										v = get_subString + "-" + get_count;
+										info v;
+										input.RoomTypeID = v;
+						)
+					}
+				}
+
+			}
+			TypeID1 as "TypeID"
+			{
+				type =  form
+				form = Room_Type_Detials
+				record event = on add or edit
+
+				on user input of Room_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetching = Room_Type1[Room_Type == input.Room_Type.Room_Type];
+										input.Room_Type_ID = fetching.RoomTypeID;
+						)
+					}
+				}
+
+			}
+			Hide_and_Disable7 as "Hide and Disable"
+			{
+				type =  form
+				form = Room_Type_Detials
+				record event = on add
+
+				field rules
+				{
+					actions 
+					{
+						disable Room_Type_ID;
+					}
+				}
+
+			}
+			CheckOutDate as "CheckOutDate"
+			{
+				type =  form
+				form = Room_Booking
+				record event = on add or edit
+
+				on user input of EX_Booking.No_of_Days
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.No_of_Days != null)
+										{
+											row.CheckOut_Date=row.CheckIN_Date.addDay(row.No_of_Days);
+											row.Amount=row.Price_Per_Day * row.No_of_Days;
+											row.Advance=row.Amount * 0.50;
+											if(input.Booking_Count > 3)
+											{
+												row.Discount=row.Amount * 0.10;
+											}
+											else
+											{
+												row.Discount=0;
+											}
+											input.Total_Advance = input.EX_Booking.sum(Advance);
+											input.Amount_To_Settle = input.Total_Advance;
+											input.Discount = input.EX_Booking.sum(Discount);
+											input.Grand_Total = input.Total_Advance + input.Amount_To_Settle + input.Discount;
+										}
+										else
+										{
+											row.CheckOut_Date=null;
+											row.Amount=null;
+											row.Advance=null;
+											row.Discount=null;
+											input.Total_Advance = null;
+											input.Amount_To_Settle = null;
+											input.Discount = null;
+											input.Grand_Total = null;
+										}
+						)
+					}
+				}
+
+			}
+			Room_Details as "Room Details"
+			{
+				type =  form
+				form = Room_Booking
+				record event = on add or edit
+
+				on user input of EX_Booking.Room_Type_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.Room_Type_ID != null)
+										{
+											fetching = Room_Type_Detials[Room_Type_ID == row.Room_Type_ID.Room_Type_ID];
+											row.Price_Per_Day=fetching.Price;
+											row.Room_Type=fetching.Room_Type.Room_Type;
+											row.Amenities=fetching.Amenities;
+											var = Room_Detials[Room_Type_ID.Room_Type_ID == row.Room_Type_ID.Room_Type_ID].ID.getAll();
+											get_rooms = input.EX_Booking.Room_Number1.getall();
+											var.removeall(get_rooms);
+											row.Room_Number1:ui.add(var);
+										}
+										else
+										{
+											row.Price_Per_Day=null;
+											row.Room_Type=null;
+											row.Amenities=null;
+											row.Room_Number1=null;
+										}
+						)
+					}
+				}
+
+			}
+			INdate as "INdate"
+			{
+				type =  form
+				form = Room_Booking
+				record event = on add or edit
+
+				on user input of EX_Booking.CheckIN_Date
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.CheckIN_Date < zoho.currentdate)
+										{
+											alert "Invalid date";
+											row.CheckIN_Date=null;
+										}
+						)
+					}
+				}
+
+			}
+			OutDate as "OutDate"
+			{
+				type =  form
+				form = Room_Booking
+				record event = on add or edit
+
+				on user input of EX_Booking.CheckOut_Date
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.CheckOut_Date < row.CheckIN_Date)
+										{
+											alert "Invalid Date";
+											row.CheckOut_Date=null;
+										}
+						)
+					}
+				}
+
+			}
+			BookedRoomsAlert as "BookedRoomsAlert"
+			{
+				type =  form
+				form = Room_Booking
+				record event = on add or edit
+
+				on user input of EX_Booking.Room_Number1
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.Room_Number1 != null)
+										{
+											for each  c in input.EX_Booking
+											{
+												fetching = Room_Booking[EX_Booking.Room_Number1 == c.Room_Number1];
+												if(c.CheckIN_Date >= fetching.EX_Booking.CheckIN_Date && c.CheckIN_Date <= fetching.EX_Booking.CheckOut_Date)
+												{
+													alert "Room Booked";
+													info "Ooopsss!!";
+													c.Room_Number1=null;
+												}
+												else
+												{
+													info "Super";
+												}
+											}
+										}
+						)
+					}
+				}
+
+			}
+			DeletionOfcalculaions as "DeletionOfcalculaions"
+			{
+				type =  form
+				form = Room_Booking
+				record event = on add or edit
+
+				on delete row of EX_Booking
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Total_Advance = input.Total_Advance - row.Advance;
+										input.Amount_To_Settle = input.Total_Advance;
+										input.Discount = input.Discount - row.Discount;
+										input.Grand_Total = input.Grand_Total - (row.Advance * 2 + row.Discount);
+						)
+					}
+				}
+
+			}
+			Update_Room as "Update Room"
+			{
+				type =  form
+				form = Room_Change
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// fetching = Existing_Form[Room_Booking.Booking_ID == input.Booking_ID];
+										// fetching.Room_Number1=input.Change_Room_Number;
+						)
+					}
+				}
+
+			}
+			PaymentFetching as "PaymentFetching"
+			{
+				type =  form
+				form = Payment
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.BookingID != null)
+										{
+											fetching = Room_Booking[Booking_ID == input.BookingID.Booking_ID];
+											input.Customer_Name = fetching.Customer_Name;
+											input.Email = fetching.Email;
+											input.CheckIn = fetching.EX_Booking.CheckIN_Date;
+											input.CheckOut = fetching.EX_Booking.CheckOut_Date;
+											input.Amount = fetching.Grand_Total;
+											input.Regular_Cuscharge = fetching.Discount;
+											input.Advance_Paid = fetching.Total_Advance;
+											var = input.CheckOut.subString(0,2).toNumber();
+											info var;
+											get_currentdate = input.Date_Time.getDay();
+											info get_currentdate;
+											if(var > get_currentdate)
+											{
+												input.Discount_charge = 0;
+												input.Amount_to_Pay = fetching.Amount_To_Settle + input.Regular_Cuscharge;
+												input.TotalAmount = input.Advance_Paid + input.Amount_to_Pay;
+											}
+											else
+											{
+												input.Discount_charge = input.Advance_Paid * 0.10;
+												input.Amount_to_Pay = fetching.Amount_To_Settle + input.Regular_Cuscharge - input.Discount_charge;
+												input.TotalAmount = input.Advance_Paid + input.Amount_to_Pay;
+											}
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+		payment	{
+			payment as "payment"
+			{
+				type =  payment
+				form = Payment[Payment_Method == "Online"]
+					status = inactive
+				amount field = Amount
+				on success
+				{
+						actions 
+						{
+							sendmail
+							(
+								from : "zoho.adminuserid"
+								to : "zoho.loginuserid",Email
+								subject : "Payment Notification"
+								message : "<table width=\"750\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tbody><tr><td valign=\"top\" align=\"center\"><div style=\"width:750px; padding:20px; font-family:Lato,Arial,Helvetica,sans-serif; font-size:14px; color:#000; text-align:left;\"><div style=\"background:#33bc6e; height:76px; text-align:center; padding-top:20px; display:block\"><div style=\"font-size:15px; color:#fff;padding-bottom:6px;\">Payment Received<br></div><div style=\"font-size:30px; color:#fff;\">${Amount} INR<br></div></div><div style=\"padding:40px; background:#fbfbfb;\"><div style=\"padding:0px 0 0 0; font-size:14px; color:#000; font-weight:bold;\">Dear ${Customer_Name},<br></div><div style=\"padding:10px 0 70px 0; font-size:13px; color:#000; line-height:22px;\">We’re delighted to let you know that your payment of ${Amount} INR was successful. \n          Thank you for choosing us and we hope you had a great  experience.<br></div><div style=\"padding:40px 0 0 0; font-size:14px; color:#000;font-weight:bold;\">Regards,<br></div><div style=\"padding:8px 0 0 0; font-size:14px; color:#000;\">${zoho.adminuserid}<br></div></div><div style=\"height:2px; overflow:hidden;line-height:0px;background:#33bc6e;\"><br></div></div></td></tr></tbody></table><div><br></div><div><br></div>"
+							)
+						}
+				}
+				on failure
+				{
+						actions 
+						{
+							sendmail
+							(
+								from : "zoho.adminuserid"
+								to : "zoho.loginuserid"
+								subject : "Payment Notification"
+								message : "<html><head>\n<meta charset=\"UTF-8\">\n<title>Email Templates</title>\n</head>\n<body>\n<table width=\"750\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n  <tbody><tr>\n    <td valign=\"top\" align=\"center\">\n   <div style=\" width:750px; padding:20px; font-family:Lato,Arial,Helvetica,sans-serif; font-size:14px; color:#000; text-align:left;\">\n          <div style=\"height:2px; overflow:hidden;line-height:0px;background:#33bc6e;\"></div>\n        <div style=\"padding:40px; background:#fbfbfb;\">\n        <div style=\"padding:0px 0 0 0; font-size:14px; color:#000; font-weight:bold;\">Dear ${zoho.loginuserid},</div>\n        <div style=\"padding:10px 0 70px 0; font-size:13px; color:#000; line-height:22px;\"> We’re sorry to let you know that your payment of ${Amount} INR has failed. Please try again.</div>\n        <div style=\"padding:40px 0 0 0; font-size:14px; color:#000;font-weight:bold;\">Regards,</div>\n        <div style=\"padding:8px 0 0 0; font-size:14px; color:#000;\">${zoho.adminuserid}</div>\n      </div>\n      <div style=\"height:2px; overflow:hidden;line-height:0px;background:#33bc6e;\"></div>\n      </div>\n      </td>\n  </tr>\n</tbody></table>\n</body>\n</html>"
+							)
+						}
+				}
+			}
+		}
+		functions
+		{
+			ArrivalButton as "ArrivalButton"
+			{
+				type =  functions
+				form = Existing_Form
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						// insert into Existing_Form
+										// [
+										// 	Added_User=zoho.loginuser
+										// 	Amenities=input.Amenities
+										// 	Price_Per_Day=input.Price_Per_Day
+										// 	Room_Type=input.Room_Type
+										// 	Room_Number1=input.Room_Number1
+										// 	Room_Type_ID=input.Room_Type_ID
+										// 	CheckOut_Date=input.CheckOut_Date
+										// 	CheckIN_Date=input.CheckIN_Date
+										// 	No_of_Days=input.No_of_Days
+										// 	Discount=input.Discount
+										// 	Amount=input.Amount
+										// 	Advance=input.Advance
+										// 	Room_Status="Checked IN"
+										// ]
+										input.Room_Status = "Checked IN";
+					)
+					}
+				}
+			}
+			DepartureButton as "DepartureButton"
+			{
+				type =  functions
+				form = Existing_Form
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						input.Room_Status = "Checked OUT";
+										openUrl("#Form:Payment?BookingID=" + input.Room_Booking,"popup window","height=<height>,width=<width>");
+										fetching = Room_Detials[Room_Number == input.Room_Number1];
+										fetching.Status="Available";
+					)
+					}
+				}
+			}
+			Changing_Room as "Changing Room"
+			{
+				type =  functions
+				form = Existing_Form
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#Form:Room_Change?Room_Type=" + input.Room_Type + "&Booking_ID=" + input.Room_Booking.Booking_ID + "&Room_Number=" + input.Room_Number1.Room_Number + "&Change_Type=" + input.Room_Type,"popup window","height=<height>,width=<width>");
+										input.Room_Status = "Confirmed";
+					)
+					}
+				}
+			}
+			Cancel as "Cancel"
+			{
+				type =  functions
+				form = Existing_Form
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						input.Room_Status = "Cancelled";
+					)
+					}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+	customize
+	{
+		icon
+		{
+			image = "image_1764411824808.jpeg"
+		}
+	}
+
+	web
+	{
+		forms
+		{
+			form Copy_of_Room_Detials
+			{
+				label placement = left
+			}
+			form Customer_Details
+			{
+				label placement = left
+			}
+			form Existing_Form
+			{
+				label placement = left
+			}
+			form Payment
+			{
+				label placement = left
+			}
+			form Room_Booking
+			{
+				label placement = left
+			}
+			form Room_Change
+			{
+				label placement = left
+			}
+			form Room_Detials
+			{
+				label placement = left
+			}
+			form Room_Type1
+			{
+				label placement = left
+			}
+			form Room_Type_Detials
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Room_Types
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Room_Type_ID as "Room Type ID"
+								Auto_Number as "Auto Number"
+								Description
+								Capacity
+								Price
+								Amenities
+								Room_Type as "Room Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Room_Type_ID as "Room Type ID"
+								Auto_Number as "Auto Number"
+								Description
+								Capacity
+								Price
+								Amenities
+								Room_Type as "Room Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Room_Types1
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Room_Type as "Room Type"
+								RoomTypeID
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Room_Type as "Room Type"
+								RoomTypeID
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Room_Detials_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Room_Type_ID as "Room Type ID"
+								Room_Type as "Room Type"
+								Description
+								Room_ID as "Room ID"
+								Room_Number as "Room Number"
+								Price
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Room_Type_ID as "Room Type ID"
+								Room_Type as "Room Type"
+								Description
+								Room_ID as "Room ID"
+								Room_Number as "Room Number"
+								Price
+								Status
+								Room_TID as "Room TID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Room_Bookings
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Booking_ID as "Booking ID"
+								Customer_Name as "Customer Name"
+								Customer_Details as "Customer Details"
+								Total_Advance as "Total Advance "
+								Amount_To_Settle as "Amount To Settle"
+								Grand_Total as "Grand Total"
+								EX_Booking.Room_Type_ID as "EX-Booking"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 2
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								Booking_ID as "Booking ID"
+								Customer_Name as "Customer Name"
+								Customer_Details as "Customer Details"
+								Total_Advance as "Total Advance "
+								Amount_To_Settle as "Amount To Settle"
+								Grand_Total as "Grand Total"
+								Booking_Count as "Booking Count"
+								Email
+								Booking_Status as "Booking Status"
+								Date_field as "Date"
+								Discount
+								Number
+								EX_Booking.Room_Type_ID as "EX-Booking"
+							)
+						)
+						datablock2
+						(
+							layout type = -2
+		     				title = "Customer Details"
+		     				related field = Customer_Details
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Customer_ID as "Customer ID"
+								Phone_Number1 as "Phone Number"
+								Email
+								Address
+								Booking_Count as "Booking Count"
+							)
+						)
+						datablock3
+						(
+							layout type = -1
+		     				title = "EX-Booking"
+		     				related field = EX_Booking
+							fields
+							(
+								Room_Type_ID as "Room Type ID"
+								Current_date_Time as "Current Date-Time"
+								Room_Type as "Room Type"
+								Amenities
+								CheckIN_Date as "CheckIN Date"
+								No_of_Days as "No of Days"
+								CheckOut_Date as "CheckOut Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Customer_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Customer_ID as "Customer ID"
+								Phone_Number1 as "Phone Number"
+								Email
+								Address
+								Booking_Count as "Booking Count"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Customer_ID as "Customer ID"
+								Phone_Number1 as "Phone Number"
+								Email
+								Address
+								Booking_Count as "Booking Count"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Payments
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Payment_ID as "Payment ID"
+								Amount
+								Payment_Method as "Payment Method"
+								Payment_Status as "Payment Status"
+								Customer_Name as "Customer Name"
+								Email
+								Regular_Cuscharge as "Regular Cuscharge"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Payment_ID as "Payment ID"
+								Amount
+								Payment_Method as "Payment Method"
+								Payment_Status as "Payment Status"
+								Customer_Name as "Customer Name"
+								Email
+								CheckIn
+								CheckOut
+								Date_Time as "Date-Time"
+								Advance_Paid as "Advance Paid"
+								Amount_to_Pay as "Amount to Pay"
+								Discount_charge as "Discount charge"
+								Regular_Cuscharge as "Regular Cuscharge"
+								TotalAmount
+								BookingID
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Available_Rooms_Reports
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Room_Type_ID as "Room Type ID"
+								Room_Type as "Room Type"
+								Description
+								Room_ID as "Room ID"
+								Room_Number as "Room Number"
+								Price
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Room_Type_ID as "Room Type ID"
+								Room_Type as "Room Type"
+								Description
+								Room_ID as "Room ID"
+								Room_Number as "Room Number"
+								Price
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report AH_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Room_Type as "Room Type"
+								Amenities
+								CheckIN_Date as "CheckIN Date"
+								CheckOut_Date as "CheckOut Date"
+								Price_Per_Day as "Price Per Day"
+								Room_Type_ID as "Room Type ID"
+								"Arrival"
+								"Departure"
+								"Change"
+								"Cancel"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Room_Type as "Room Type"
+								Amenities
+								CheckIN_Date as "CheckIN Date"
+								CheckOut_Date as "CheckOut Date"
+								Price_Per_Day as "Price Per Day"
+								No_of_Days as "No of Days"
+								Amount
+								Discount
+								Current_date_Time as "Current Date-Time"
+								Room_Type_ID as "Room Type ID"
+								Advance
+								Room_Booking as "Room Booking"
+								Room_Number1 as "Room Number"
+								Room_Status as "Room Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Room_Changes
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Booking_ID as "Booking ID"
+								Room_Type as "Room Type"
+								Change_Room_Number as "Change Room Number"
+								Room_Number as "Room Number"
+								Change_Type as "Change Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Booking_ID as "Booking ID"
+								Room_Type as "Room Type"
+								Change_Room_Number as "Change Room Number"
+								Room_Number as "Room Number"
+								Change_Type as "Change Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Daily_CheckIN_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								Room_Type_ID as "Room Type ID"
+								Current_date_Time as "Current Date-Time"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Room_Type_ID as "Room Type ID"
+								Current_date_Time as "Current Date-Time"
+								Room_Type as "Room Type"
+								Amenities
+								CheckIN_Date as "CheckIN Date"
+								No_of_Days as "No of Days"
+								CheckOut_Date as "CheckOut Date"
+								Room_Number1 as "Room Number"
+								Price_Per_Day as "Price Per Day"
+								Amount
+								Discount
+								Advance
+								Room_Booking as "Room Booking"
+								Room_Status as "Room Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Daily_CheckOUT_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								Room_Type_ID as "Room Type ID"
+								Current_date_Time as "Current Date-Time"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Room_Type_ID as "Room Type ID"
+								Current_date_Time as "Current Date-Time"
+								Room_Type as "Room Type"
+								Amenities
+								CheckIN_Date as "CheckIN Date"
+								No_of_Days as "No of Days"
+								CheckOut_Date as "CheckOut Date"
+								Room_Number1 as "Room Number"
+								Price_Per_Day as "Price Per Day"
+								Amount
+								Discount
+								Advance
+								Room_Booking as "Room Booking"
+								Room_Status as "Room Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Daily_Payments
+			{
+				legend = RIGHT
+			}
+ 
+			report Check_IN_Report
+			{
+				legend = RIGHT
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Room_Type1
+				{
+					icon = "tech-2-keyboard-wireless"
+				}
+				report All_Room_Types1
+				{
+					icon = "tech-desktop"
+				}
+				form  Room_Type_Detials
+				{
+					icon = "tech-2-keyboard-wireless"
+				}
+				form  Room_Detials
+				{
+					icon = "furniture-table"
+				}
+				form  Copy_of_Room_Detials
+				{
+					icon = "tech-desktop"
+				}
+				form  Existing_Form
+				{
+					icon = "design-2-form"
+				}
+				form  Room_Change
+				{
+					icon = "business-coins"
+				}
+				report All_Room_Changes
+				{
+					icon = "tech-desktop"
+				}
+				systemcomponent
+				{
+					type = localization
+					displayname = "Language Selection"
+					icon = "education-language"
+				}
+				systemcomponent
+				{
+					type = connection
+					displayname = "Integrations"
+					icon = "tech-2-connection"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = pending
+					displayname = "Pending Tasks"
+					icon = "ui-2-hourglass"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = completed
+					displayname = "Completed Tasks"
+					icon = "design-todo"
+				}
+				form  Customer_Details
+				{
+					icon = "users-2-contacts-44"
+				}
+				form  Payment
+				{
+					icon = "shopping-receipt"
+				}
+ 
+				report Daily_Payments
+				{
+					icon = "tech-desktop"
+				}
+				report Daily_CheckIN_Report
+				{
+					icon = "design-2-form"
+				}
+				report Daily_CheckOUT_Report
+				{
+					icon = "design-2-form"
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+			}
+			space Home
+			{
+				displayname = "Home"
+				icon = "objects-spaceship"
+
+					page HOME
+					{
+						icon = "users-2-home"
+					}
+					page DashBoard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+					page Room_Filter
+					{
+						icon = "design-2-filter-organization"
+					}
+					report All_Room_Types
+					{
+						icon = "tech-desktop"
+					}
+					report Room_Detials_Report
+					{
+						icon = "tech-desktop"
+					}
+					report All_Customer_Details
+					{
+						icon = "tech-desktop"
+					}
+					report All_Payments
+					{
+						icon = "tech-desktop"
+					}
+ 
+					report Check_IN_Report
+					{
+						icon = "design-2-form"
+					}
+			}
+			space Booking
+			{
+				displayname = "Booking"
+				icon = "objects-spaceship"
+
+					form  Room_Booking
+					{
+						icon = "furniture-table"
+					}
+			}
+			space Reports
+			{
+				displayname = "Reports"
+				icon = "objects-spaceship"
+
+					report AH_Report
+					{
+						icon = "tech-desktop"
+					}
+					report Available_Rooms_Reports
+					{
+						icon = "furniture-table"
+					}
+					report All_Room_Bookings
+					{
+						icon = "tech-desktop"
+					}
+			}
+			preference
+			{
+				icon
+				{
+					style = solid
+					show = {section}
+				}
+			}
+		}
+		customize
+		{
+			new theme = 6
+			font = "zohopuvi"
+			color options
+			{
+				color = "4"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Copy_of_Room_Detials
+			{
+				label placement = auto
+			}
+			form Customer_Details
+			{
+				label placement = auto
+			}
+			form Existing_Form
+			{
+				label placement = auto
+			}
+			form Payment
+			{
+				label placement = auto
+			}
+			form Room_Booking
+			{
+				label placement = auto
+			}
+			form Room_Change
+			{
+				label placement = auto
+			}
+			form Room_Detials
+			{
+				label placement = auto
+			}
+			form Room_Type1
+			{
+				label placement = auto
+			}
+			form Room_Type_Detials
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = turquoise
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Copy_of_Room_Detials
+			{
+				label placement = auto
+			}
+			form Customer_Details
+			{
+				label placement = auto
+			}
+			form Existing_Form
+			{
+				label placement = auto
+			}
+			form Payment
+			{
+				label placement = auto
+			}
+			form Room_Booking
+			{
+				label placement = auto
+			}
+			form Room_Change
+			{
+				label placement = auto
+			}
+			form Room_Detials
+			{
+				label placement = auto
+			}
+			form Room_Type1
+			{
+				label placement = auto
+			}
+			form Room_Type_Detials
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = turquoise
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+	reports configuration
+	{
+	
+		Version = 2000046196353
+		Key     = "3g2O7Pd06QtXW2tDubWRJ7QdyjUPhVKz3KrgObu10xyy9vkJNMABm6j9yTzsHgw0y7FpE99eO8RMpNt7VzA6NA8KdYH26k9z71Rn"
+	}
+}
